@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Support solc 0.9 in the generated `WithInit.sol`: widen the pragma to `<0.10`, and only emit `pragma experimental ABIEncoderV2` for compilers below 0.8 (ABI coder v2 is the default since 0.8, and solc 0.9 removed the pragma).
+
 ## 0.4.3 (2026-11-27)
 
 - Add a NatSpec annotation `@custom:namespace-override <id>` to override the ERC-7201 namespace ID (by default `openzeppelin.storage.<ContractName>`) used for a contract's namespaced storage. The value is used as-is.

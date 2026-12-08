@@ -29,3 +29,8 @@ test('simple', t => {
   const transform = new Transform(...t.context.solcInputOutput('contracts/GenerateWithInit.sol'));
   t.snapshot(generateWithInit(transform, 'contracts/WithInit.sol'));
 });
+
+test('solc 0.8', t => {
+  const transform = new Transform(...t.context.solcInputOutput('contracts/GenerateWithInit.sol'));
+  t.snapshot(generateWithInit(transform, 'contracts/WithInit.sol', '0.8.20'));
+});

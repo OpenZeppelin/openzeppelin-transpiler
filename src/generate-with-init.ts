@@ -13,11 +13,16 @@ export function generateWithInit(
   destPath: string,
   solcVersion = '0.6.0',
 ): string {
-  const pragmaVersion = satisfies(solcVersion, '>=0.7') ? '0.7' : '0.6';
+  const pragmaVersion = satisfies(solcVersion, '>=0.8')
+    ? '0.8'
+    : satisfies(solcVersion, '>=0.7')
+    ? '0.7'
+    : '0.6';
   const res: Line[] = [
     `// SPDX-License-Identifier: UNLICENSED`,
-    `pragma solidity >=${pragmaVersion} <0.9;`,
-    `pragma experimental ABIEncoderV2;`,
+    `pragma solidity >=${pragmaVersion} <0.10;`,
+    // ABI coder v2 is the default since 0.8.0, and solc 0.9 removed the experimental pragma.
+    ...(pragmaVersion === '0.8' ? [] : [`pragma experimental ABIEncoderV2;`]),
     ``,
   ];
 
