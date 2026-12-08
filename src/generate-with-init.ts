@@ -22,7 +22,7 @@ export function generateWithInit(
     `// SPDX-License-Identifier: UNLICENSED`,
     `pragma solidity >=${pragmaVersion} <0.10;`,
     // ABI coder v2 is the default since 0.8.0, and solc 0.9 removed the experimental pragma.
-    ...(pragmaVersion === '0.8' ? [] : [`pragma experimental ABIEncoderV2;`]),
+    ...(satisfies(solcVersion, '<0.8') ? [`pragma experimental ABIEncoderV2;`] : []),
     ``,
   ];
 
