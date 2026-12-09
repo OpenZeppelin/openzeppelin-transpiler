@@ -13,11 +13,10 @@ export function generateWithInit(
   destPath: string,
   solcVersion = '0.6.0',
 ): string {
-  const pragmaVersion = satisfies(solcVersion, '>=0.8')
-    ? '0.8'
-    : satisfies(solcVersion, '>=0.7')
-    ? '0.7'
-    : '0.6';
+  // Lower bound: the major.minor of the compiler that built the sources (at least 0.6).
+  const pragmaVersion = satisfies(solcVersion, '<0.6')
+    ? '0.6'
+    : solcVersion.split('.').slice(0, 2).join('.');
   const res: Line[] = [
     `// SPDX-License-Identifier: UNLICENSED`,
     `pragma solidity >=${pragmaVersion} <0.10;`,
